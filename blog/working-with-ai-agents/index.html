@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Give the agent a job, not a wish</title>
+    <meta name="description" content="An AI agent can read a codebase, change it and run the tests. How useful the result is depends mostly on what you hand it." />
+    <link rel="canonical" href="https://www.andreasdev.be/blog/working-with-ai-agents/" />
+    <meta name="theme-color" content="#EBF2F2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Give the agent a job, not a wish" />
+    <meta property="og:description" content="An AI agent can read a codebase, change it and run the tests. How useful the result is depends mostly on what you hand it." />
+    <meta property="og:url" content="https://www.andreasdev.be/blog/working-with-ai-agents/" />
+    <link rel="preload" href="../../subcontrol/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../site.css" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4307W5C0H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-W4307W5C0H");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar wrap">
+      <a class="brand" href="../../">AndreasDev</a>
+      <nav aria-label="Main">
+        <a href="../../#blog">Blog</a>
+        <a href="../../#projects">Side projects</a>
+        <a href="../../#now">About</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <article class="post">
+        <p class="meta"><time datetime="2027-01-01">1 January 2027</time> · 2 min read · Sample post</p>
+        <h1>Give the agent a job, not a wish</h1>
+        <p class="summary">An AI agent can read a codebase, change it and run the tests. How useful the result is depends mostly on what you hand it.</p>
+
+        <p>A chat assistant answers a question. An agent takes a task, looks around in the repository, edits files, runs commands and looks at what happened. That changes the work of the developer: you write less of the code, and you spend more time describing the goal and judging the result.</p>
+
+        <h2>Describe what done looks like</h2>
+        <p>“Improve the settings page” leaves every decision open. The agent will make those decisions, and you find out which ones when you read the diff. Compare it with this:</p>
+        <pre><code>Add a currency picker to the settings page.
+
+- Start with the currency of the device's region.
+- Changing it updates the totals on the home page at once.
+- Amounts are only shown in the new currency, not converted.
+- Add tests for the region lookup, and run the full suite.</code></pre>
+        <p>The second version is a small specification. It says what must be true afterwards and leaves the route open, and it names the one misunderstanding that would be expensive: converting amounts.</p>
+
+        <h2>Write down what the code can’t tell it</h2>
+        <p>An agent can find out which framework you use. It can’t find out that a strange-looking workaround is there for one customer, or that a folder is waiting to be deleted. Many coding agents read an instructions file from the repository, and that is the place for such things: how to build and test, which conventions matter, what to leave alone.</p>
+        <p>Keep it short. When the agent gets something wrong twice, add a line. When a line no longer applies, take it out.</p>
+
+        <h2>Give it a way to check itself</h2>
+        <p>An agent that can run the tests notices many of its own mistakes. One that can’t will hand you code that only looks right. A fast test suite, a strict compiler and a linter were always good investments, and now they pay off on every task you delegate.</p>
+        <p>In .NET you get a lot of this cheaply. Turn on nullable reference types, treat warnings as errors, and make sure <code>dotnet test</code> works from a clean checkout with no manual steps.</p>
+
+        <h2>Keep the steps small enough to review</h2>
+        <p>You are still responsible for what gets merged. A diff of two hundred lines can be read properly; one of three thousand gets skimmed. Ask for a plan first when the task is large, split it, and commit between the parts so that going back is easy.</p>
+        <p>While reading, look hardest at the places where being wrong is costly: data migrations, permissions, money, and anything that deletes. Check the tests too. A test that was changed to make it pass deserves a question.</p>
+
+        <h2>Know when to do it yourself</h2>
+        <p>If explaining the change takes longer than making it, make it. And if you don’t yet know what you want, an agent can help you explore the options, but it can’t want something for you.</p>
+      </article>
+    </main>
+
+    <footer class="foot wrap">
+      <p>Andreas Stavropoulos</p>
+      <ul>
+        <li><a href="https://github.com/AndreasStavropoulos">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/andreas-stavropoulos-501a50b8/">LinkedIn</a></li>
+        <li><a href="https://500px.com/p/imagica?view=photos">Photography</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SubControl: one number for all your subscriptions</title>
+    <meta name="description" content="My side project adds up what you subscribe to and warns you before the next payment. Here is what it does, and what it leaves out on purpose." />
+    <link rel="canonical" href="https://www.andreasdev.be/blog/building-subcontrol/" />
+    <meta name="theme-color" content="#EBF2F2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="SubControl: one number for all your subscriptions" />
+    <meta property="og:description" content="My side project adds up what you subscribe to and warns you before the next payment. Here is what it does, and what it leaves out on purpose." />
+    <meta property="og:url" content="https://www.andreasdev.be/blog/building-subcontrol/" />
+    <link rel="preload" href="../../subcontrol/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../site.css" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4307W5C0H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-W4307W5C0H");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar wrap">
+      <a class="brand" href="../../">AndreasDev</a>
+      <nav aria-label="Main">
+        <a href="../../#blog">Blog</a>
+        <a href="../../#projects">Side projects</a>
+        <a href="../../#now">About</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <article class="post">
+        <p class="meta"><time datetime="2027-01-01">1 January 2027</time> · 2 min read · Sample post</p>
+        <h1>SubControl: one number for all your subscriptions</h1>
+        <p class="summary">My side project adds up what you subscribe to and warns you before the next payment. Here is what it does, and what it leaves out on purpose.</p>
+
+        <p>Subscriptions are easy to start and easy to forget. One is paid weekly, another monthly, a third once a year, and together they make a number that no single bill shows you. SubControl is the app I’m building to show that number.</p>
+
+        <figure>
+          <img src="../../subcontrol/images/home.webp" width="720" height="1557" alt="The SubControl home screen, with the monthly and yearly total above a list of subscriptions." />
+          <img src="../../subcontrol/images/upcoming.webp" width="720" height="1557" alt="Upcoming payments in SubControl, grouped by date." />
+        </figure>
+
+        <h2>Comparing a week with a year</h2>
+        <p>To add up different billing periods, you first have to bring them to the same one. SubControl converts every plan to a monthly and an annual amount.</p>
+        <p>The detail to watch is the week. A month isn’t four weeks: a year has about 52 of them, so a plan of €5 a week costs about €21.67 a month (5 × 52 ÷ 12), not €20. For one plan the difference is small. Over a whole list and a whole year it adds up.</p>
+
+        <h2>A reminder while you can still cancel</h2>
+        <p>A total tells you what you spend. A reminder gives you the chance to change it. You can be told on the day of a payment, or one day, three days or a week ahead, for everything at once or differently for a single subscription. Tapping the reminder opens your upcoming payments.</p>
+
+        <h2>No account, on purpose</h2>
+        <p>A list of everything you pay for says a lot about you. SubControl has no account and no server of its own: the list is saved in a database on your device. You can export it to a file and import that file on another device, and the app keeps a backup before every import or reset.</p>
+        <p>That choice has a price. Your devices don’t synchronise by themselves, and the export is a step you have to take. For this kind of data it seems the right way round.</p>
+
+        <h2>Built with .NET MAUI</h2>
+        <p>SubControl is written in C# with .NET MAUI, so Android and iPhone share one codebase. More than 170 services are built in with their icons, including Belgian ones such as Telenet, Proximus and De Lijn, and you can add anything that is missing yourself.</p>
+
+        <p>The <a href="../../subcontrol/">SubControl page</a> shows the rest of the app.</p>
+      </article>
+    </main>
+
+    <footer class="foot wrap">
+      <p>Andreas Stavropoulos</p>
+      <ul>
+        <li><a href="https://github.com/AndreasStavropoulos">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/andreas-stavropoulos-501a50b8/">LinkedIn</a></li>
+        <li><a href="https://500px.com/p/imagica?view=photos">Photography</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+/* Colours, corner sizes and fonts follow the app (Resources/Styles/Colors.xaml). */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #f4f0e8;
+  --surface: #fffdf9;
+  --sand: #e9dfcf;
+  --ink: #171512;
+  --muted: #625e58;
+  --outline: #e5ddd1;
+  --primary: #b84f12;
+  --dark: #2b2520;
+  --on-dark: #fffdf9;
+  --on-dark-muted: #e6ded4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Inter", system-ui, sans-serif;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+dt,
+.brand {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  line-height: 1.03;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  line-height: 1.12;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--primary);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.6rem;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.home {
+  padding-block: 0.6rem;
+  color: var(--muted);
+}
+
+/* Screenshots */
+.phone {
+  display: block;
+  width: 17.5rem;
+  max-width: 100%;
+  height: auto;
+  border: 7px solid var(--ink);
+  border-radius: 2.4rem;
+  background: var(--canvas);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(107 54 24 / 0.35);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 2rem 6rem;
+}
+
+.lead {
+  max-width: 32rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.85rem 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--dark);
+  color: var(--on-dark);
+  font-weight: 600;
+}
+
+.phones {
+  display: grid;
+  justify-content: center;
+}
+
+.phones .phone {
+  grid-area: 1 / 1;
+}
+
+.phones .back {
+  transform: translate(5.5rem, 3.5rem);
+}
+
+.phones .front {
+  transform: translateX(-4.5rem);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+.feature-text {
+  max-width: 29rem;
+}
+
+.feature-text p {
+  color: var(--muted);
+}
+
+.flip .feature-text {
+  order: 2;
+}
+
+/* The phone stands in a panel that cuts off its lower part. */
+.stage {
+  display: grid;
+  justify-content: center;
+  height: 32rem;
+  padding-top: 2.5rem;
+  overflow: hidden;
+  border-radius: 1.9rem;
+  background: var(--sand);
+}
+
+.private {
+  margin-top: 5rem;
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.private-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-block: 4.5rem;
+}
+
+.private p {
+  max-width: 29rem;
+  color: var(--on-dark-muted);
+}
+
+.private .phone {
+  justify-self: center;
+  border-color: #0f0d0b;
+  box-shadow: none;
+}
+
+.more {
+  padding-block: 5rem;
+}
+
+.more dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4rem;
+  margin: 1.5rem 0 0;
+}
+
+.more dl > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid #d5cabb;
+}
+
+dt {
+  font-size: 1.2rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid #d5cabb;
+}
+
+.small {
+  max-width: 50rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 52rem) {
+  .hero,
+  .feature,
+  .private-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .hero {
+    padding-block: 1rem 4rem;
+  }
+
+  .status {
+    padding-inline: 1.15rem;
+    font-size: 1rem;
+  }
+
+  .flip .feature-text {
+    order: 0;
+  }
+
+  .phones .phone {
+    width: min(13.5rem, 56vw);
+  }
+
+  .phones .front {
+    transform: translateX(-20%);
+  }
+
+  .phones .back {
+    transform: translate(24%, 2.5rem);
+  }
+
+  .stage {
+    height: 27rem;
+  }
+
+  .stage .phone {
+    width: 15.5rem;
+  }
+
+  .more dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to publish an Android app on Google Play</title>
+    <meta name="description" content="From a developer account to the first public release, with the rules that apply in January 2027 and the one that costs you two weeks." />
+    <link rel="canonical" href="https://www.andreasdev.be/blog/publish-android-app-google-play/" />
+    <meta name="theme-color" content="#EBF2F2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to publish an Android app on Google Play" />
+    <meta property="og:description" content="From a developer account to the first public release, with the rules that apply in January 2027 and the one that costs you two weeks." />
+    <meta property="og:url" content="https://www.andreasdev.be/blog/publish-android-app-google-play/" />
+    <link rel="preload" href="../../subcontrol/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../site.css" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4307W5C0H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-W4307W5C0H");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar wrap">
+      <a class="brand" href="../../">AndreasDev</a>
+      <nav aria-label="Main">
+        <a href="../../#blog">Blog</a>
+        <a href="../../#projects">Side projects</a>
+        <a href="../../#now">About</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <article class="post">
+        <p class="meta"><time datetime="2027-01-01">1 January 2027</time> · 2 min read · Sample post</p>
+        <h1>How to publish an Android app on Google Play</h1>
+        <p class="summary">From a developer account to the first public release, with the rules that apply in January 2027 and the one that costs you two weeks.</p>
+
+        <p>Uploading the app is the quick part. Most of the time goes into the account, the forms and, for a new personal account, a closed test of at least two weeks. Start those early, while you are still finishing the app.</p>
+
+        <h2>1. Open a developer account</h2>
+        <p>You register in the Play Console and pay a one-time fee of US$25. Google verifies your identity, so use your real details. You choose between a personal and an organisation account, and that choice matters for step 5.</p>
+
+        <h2>2. Settle the package name</h2>
+        <p>The package name, such as <code>com.example.myapp</code>, identifies your app. It is permanent: it can’t be deleted or used again. Since 30 September 2026 every package on Play also has to be registered under Android’s developer verification. Google tries to do that automatically for new apps, and the Play Console shows whether it worked.</p>
+
+        <h2>3. Build a signed app bundle</h2>
+        <p>Google Play takes an Android App Bundle (<code>.aab</code>) and makes the right download for each device from it. New phone and tablet apps, and their updates, must target Android 16 (API level 36) or higher.</p>
+        <p>For a .NET MAUI app, first create a key to sign with:</p>
+        <pre><code>keytool -genkeypair -v -keystore myapp.keystore -alias myapp \
+  -keyalg RSA -keysize 2048 -validity 10000</code></pre>
+        <p>Then publish the app project, not the solution:</p>
+        <pre><code>dotnet publish MyApp.csproj -f net10.0-android -c Release \
+  -p:AndroidPackageFormats=aab \
+  -p:AndroidKeyStore=true \
+  -p:AndroidSigningKeyStore=myapp.keystore \
+  -p:AndroidSigningKeyAlias=myapp \
+  -p:AndroidSigningKeyPass=env:KEY_PASS \
+  -p:AndroidSigningStorePass=env:KEY_PASS</code></pre>
+        <p>The <code>env:</code> prefix reads the password from an environment variable, so it stays out of your scripts and build logs. Back up the keystore and its password somewhere safe, and never commit them.</p>
+
+        <h2>4. Fill in the store listing and the forms</h2>
+        <ul>
+          <li>The name, descriptions, icon and screenshots that people see in the store.</li>
+          <li>A privacy policy on a public web page.</li>
+          <li>The Data safety section: what the app collects, and why. Include what your libraries collect.</li>
+          <li>The content rating and the other declarations the Play Console asks for.</li>
+          <li>A test login for the reviewers, if part of the app sits behind an account.</li>
+        </ul>
+
+        <h2>5. Run the closed test</h2>
+        <p>This is the rule that surprises people. If your personal account was created after 13 November 2023, you need a closed test with at least 12 testers who have been opted in for 14 days in a row before you can apply for production access.</p>
+        <p>Invite a few more than twelve, in case someone drops out. Ask them to really use the app, and write down what they report and what you changed.</p>
+
+        <h2>6. Apply, then release</h2>
+        <p>After the test you apply for production access, and Google reviews the application. Once you have access, create a production release. For later updates, consider a staged rollout: a small percentage of users first, so you have time to stop if something breaks.</p>
+
+        <h2>For the next version</h2>
+        <p>Raise the version code with every upload, sign with the same key, and check the target API level every year: the last two increases both took effect on 31 August.</p>
+
+        <section class="sources">
+          <h2>Checked on 1 January 2027</h2>
+          <ul>
+            <li><a href="https://support.google.com/googleplay/android-developer/answer/6112435?hl=en">Get started with Play Console</a></li>
+            <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en">Testing requirements for new personal accounts</a></li>
+            <li><a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=en">Target API level requirements</a></li>
+            <li><a href="https://support.google.com/googleplay/android-developer/answer/16984799?hl=en">Registering Play package names</a></li>
+            <li><a href="https://support.google.com/googleplay/android-developer/answer/10788890?hl=en">Play Console requirements</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/dotnet/maui/android/deployment/publish-cli">Publish a .NET MAUI Android app from the command line</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot wrap">
+      <p>Andreas Stavropoulos</p>
+      <ul>
+        <li><a href="https://github.com/AndreasStavropoulos">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/andreas-stavropoulos-501a50b8/">LinkedIn</a></li>
+        <li><a href="https://500px.com/p/imagica?view=photos">Photography</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

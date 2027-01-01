@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SubControl: see what your subscriptions cost</title>
+    <meta
+      name="description"
+      content="SubControl adds up your subscriptions, shows which payments are coming and reminds you before they renew. No account needed. Coming soon to Android and iPhone."
+    />
+    <link rel="canonical" href="https://www.andreasdev.be/subcontrol/" />
+    <meta name="theme-color" content="#F4F0E8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SubControl" />
+    <meta property="og:description" content="See what your subscriptions cost, and what is due next." />
+    <meta property="og:url" content="https://www.andreasdev.be/subcontrol/" />
+    <meta property="og:image" content="https://www.andreasdev.be/subcontrol/images/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
+    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4307W5C0H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-W4307W5C0H");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar wrap">
+      <a class="brand" href="#main">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-12h-8l1-8Z" /></svg>
+        SubControl
+      </a>
+      <a class="home" href="../">andreasdev.be</a>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero-text">
+          <h1>See what your subscriptions really cost.</h1>
+          <p class="lead">
+            SubControl adds up everything you subscribe to, shows which payments are coming
+            and reminds you before they renew.
+          </p>
+          <p class="status">Coming soon to Android and iPhone</p>
+        </div>
+        <div class="phones">
+          <!-- The dark one comes first so the light one lies on top. -->
+          <img class="phone back" src="images/home-dark.webp" width="720" height="1557" alt="The same home screen in the dark theme." />
+          <img class="phone front" src="images/home.webp" width="720" height="1557" alt="The SubControl home screen, with the monthly and yearly total above a list of subscriptions." />
+        </div>
+      </section>
+
+      <section class="feature wrap">
+        <div class="feature-text">
+          <h2>One number for all of it</h2>
+          <p>
+            Weekly, monthly, quarterly and yearly plans are converted to the same monthly
+            and annual total, so you can compare them fairly.
+          </p>
+          <p>
+            Tap the total to see your most expensive subscriptions, what is due in the next
+            seven days and how much goes to streaming, music, software and the rest.
+          </p>
+        </div>
+        <div class="stage">
+          <img class="phone" src="images/overview.webp" width="720" height="1557" loading="lazy" alt="The expanded spend card, listing the top subscriptions with their share of the monthly total." />
+        </div>
+      </section>
+
+      <section class="feature flip wrap">
+        <div class="feature-text">
+          <h2>Know before you’re charged</h2>
+          <p>
+            Get a reminder on the day, or one day, three days or a week ahead. Set it once
+            for everything, or choose differently for a single subscription.
+          </p>
+          <p>
+            Tap a reminder and SubControl opens your upcoming payments, so you still have
+            time to cancel.
+          </p>
+        </div>
+        <div class="stage">
+          <img class="phone" src="images/upcoming.webp" width="720" height="1557" loading="lazy" alt="Upcoming payments, with the total for the next 30 days and the payments grouped by date." />
+        </div>
+      </section>
+
+      <section class="feature wrap">
+        <div class="feature-text">
+          <h2>Pick it from the list</h2>
+          <p>
+            More than 170 services are built in with their icons, including Belgian ones such
+            as Telenet, Proximus, De Lijn and Basic-Fit. Search by name, or by category.
+          </p>
+          <p>Something missing? Add it yourself with your own name, price and billing period.</p>
+        </div>
+        <div class="stage">
+          <img class="phone" src="images/add.webp" width="720" height="1557" loading="lazy" alt="Choosing a service to add, with a search field and category filters above the list." />
+        </div>
+      </section>
+
+      <section class="private">
+        <div class="wrap private-grid">
+          <div>
+            <h2>Your list stays yours</h2>
+            <p>
+              There is no account to create and no SubControl server. Your subscriptions are
+              saved in a database on your own device.
+            </p>
+            <p>
+              Export them to a file whenever you like, and import that file on another device.
+              The app keeps a backup before every import or reset.
+            </p>
+          </div>
+          <img class="phone" src="images/settings-dark.webp" width="720" height="1557" loading="lazy" alt="SubControl settings in the dark theme, with options for currency, reminders, export and import." />
+        </div>
+      </section>
+
+      <section class="wrap more">
+        <h2>Also in the app</h2>
+        <dl>
+          <div>
+            <dt>33 currencies</dt>
+            <dd>It starts with the one for your region. Amounts are shown in it, not converted.</dd>
+          </div>
+          <div>
+            <dt>Light and dark</dt>
+            <dd>Choose one, or let it follow your device.</dd>
+          </div>
+          <div>
+            <dt>Filters</dt>
+            <dd>Narrow the list by name, next payment, status or type.</dd>
+          </div>
+          <div>
+            <dt>Trials and pauses</dt>
+            <dd>Mark a subscription as active, trial, paused or cancelled.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>SubControl is made by <a href="../">Andreas Stavropoulos</a>.</p>
+      <p class="small">
+        The screenshots use sample data. Service names and logos are trademarks of their owners
+        and only identify each service; SubControl is not affiliated with them. Some icons come from
+        <a href="https://github.com/webalys-hq/streamline-vectors">Streamline</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and
+        <a href="https://github.com/Arcticons-Team/Arcticons">Arcticons</a>
+        (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), the latter recoloured.
+      </p>
+    </footer>
+  </body>
+</html>
